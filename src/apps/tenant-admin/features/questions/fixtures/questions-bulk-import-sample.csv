@@ -1,0 +1,3 @@
+category_code,question_title,question_type,question_text,stem,bloom_level,difficulty_level,choices_json,answer_json
+CAT-GEN,Import sample MCQ,mcq,What is the capital of France?,What is the capital of France?,1,1,"[{""option_text"":""Paris"",""is_correct"":true,""option_sequence"":1},{""option_text"":""London"",""is_correct"":false,""option_sequence"":2},{""option_text"":""Berlin"",""is_correct"":false,""option_sequence"":3},{""option_text"":""Madrid"",""is_correct"":false,""option_sequence"":4}]","{""correct"":""A""}"
+CAT-GEN,Import sample short answer,short_answer,What protocol does the web use?,What protocol does the web use?,2,2,,"{""accepted"":[""HTTP"",""http""],""match"":""case_insensitive""}"

@@ -1,0 +1,134 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/500.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
+
+@import 'tailwindcss';
+@config "../../tailwind.config.js";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  html[lang='ar'] body,
+  html[lang='ar'] {
+    font-family: Cairo, Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply m-0 min-h-svh bg-bg-page text-ink-primary text-body;
+  }
+
+  #root {
+    @apply min-h-svh;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-bg-page: #0b1220;
+  --color-bg-surface: #111827;
+  --color-bg-subtle: #0f172a;
+  --color-bg-muted: #1e293b;
+  --color-ink-primary: #f1f5f9;
+  --color-ink-secondary: #94a3b8;
+  --color-ink-muted: #64748b;
+  --color-brand: #f1f5f9;
+  --color-border: #1e293b;
+  --color-border-subtle: #1e293b;
+  --color-border-DEFAULT: #1e293b;
+}
+
+html.dark body {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+
+html.dark .bg-bg-page,
+html.dark .bg-bg-subtle {
+  background-color: #0b1220;
+}
+
+html.dark .bg-bg-surface {
+  background-color: #111827;
+}
+
+html.dark .bg-bg-muted,
+html.dark .hover\:bg-bg-muted:hover {
+  background-color: #1e293b;
+}
+
+html.dark .text-ink-primary,
+html.dark .text-brand {
+  color: #f1f5f9;
+}
+
+html.dark .text-ink-secondary,
+html.dark .text-tertiary-500 {
+  color: #94a3b8;
+}
+
+html.dark .bg-white {
+  background-color: #111827;
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgb(17 24 39 / 0.9);
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgb(17 24 39 / 0.95);
+}
+
+html.dark [class*='bg-[#F8FAFC]'],
+html.dark [class*='bg-[#F5F7FA]'],
+html.dark [class*='bg-[#EEEFF1]'],
+html.dark [class*='bg-[#F1F5F9]'] {
+  background-color: #0f172a;
+}
+
+html.dark [class*='bg-[#F0FDFA]'] {
+  background-color: rgb(20 184 166 / 0.12);
+}
+
+html.dark [class*='text-[#0A192F]'],
+html.dark [class*='text-[#0F172A]'] {
+  color: #f1f5f9;
+}
+
+html.dark [class*='text-[#334155]'],
+html.dark [class*='text-[#475569]'] {
+  color: #cbd5e1;
+}
+
+html.dark [class*='text-[#64748B]'] {
+  color: #94a3b8;
+}
+
+html.dark [class*='border-[#E2E8F0]'],
+html.dark [class*='border-[#E8EDF2]'],
+html.dark [class*='border-[#F1F5F9]'] {
+  border-color: #1e293b;
+}
+
+html.dark [class*='bg-[#FEF2F2]'] {
+  background-color: rgb(185 28 28 / 0.16);
+}
+
+html.dark [class*='bg-[#F0FDF4]'] {
+  background-color: rgb(21 128 61 / 0.16);
+}
+

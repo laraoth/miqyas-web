@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مقياس</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('eae-theme')
+          var theme = 'light'
+          if (stored) {
+            var parsed = JSON.parse(stored)
+            theme = (parsed && parsed.state && parsed.state.theme) || parsed.theme || 'light'
+          }
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', Boolean(isDark))
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch (error) {}
+
+        try {
+          var localeStored = localStorage.getItem('eae-locale')
+          var locale = 'ar'
+          if (localeStored) {
+            var localeParsed = JSON.parse(localeStored)
+            locale = (localeParsed && localeParsed.state && localeParsed.state.locale) || localeParsed.locale || 'ar'
+          }
+          if (locale !== 'en') locale = 'ar'
+          document.documentElement.lang = locale
+          document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
+          document.documentElement.dataset.locale = locale
+          document.title = locale === 'en' ? 'Miqyas' : 'مقياس'
+        } catch (error) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

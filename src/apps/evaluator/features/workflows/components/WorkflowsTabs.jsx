@@ -1,0 +1,49 @@
+import { cn } from '@/common/utils/cn.js'
+import { WORKFLOW_TABS } from '../constants/workflowsData.js'
+
+export default function WorkflowsTabs({ activeTab, onTabChange, pendingCount, className }) {
+  return (
+    <div
+      dir="rtl"
+      role="tablist"
+      aria-label="أقسام سير العمل"
+      className={cn(
+        'flex w-full flex-wrap gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-1',
+        className,
+      )}
+    >
+      {WORKFLOW_TABS.map((tab) => {
+        const isActive = activeTab === tab.key
+        const count = tab.key === 'pending' ? pendingCount : null
+
+        return (
+          <button
+            key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => onTabChange(tab.key)}
+            className={cn(
+              'inline-flex h-4 flex-1 items-center justify-center gap-1 rounded-xl px-2 text-[12px] font-semibold leading-5 transition-colors sm:min-w-[130px] sm:flex-none sm:text-[13px]',
+              isActive
+                ? 'bg-[#14B8A6] text-white shadow-[0px_4px_6px_-1px_rgba(20,184,166,0.2)]'
+                : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#334155]',
+            )}
+          >
+            <span>{tab.label}</span>
+            {count !== null ? (
+              <span
+                className={cn(
+                  'inline-flex min-w-3 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-4',
+                  isActive ? 'bg-white/20 text-white' : 'bg-[#FEF3C7] text-[#B45309]',
+                )}
+              >
+                {count}
+              </span>
+            ) : null}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
