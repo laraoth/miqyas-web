@@ -37,13 +37,13 @@ This repository contains the **React web frontend** only.
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/laraoth/miqyas-web.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd <project-folder>
+cd miqyas-web
 ```
 
 Install dependencies:
@@ -71,7 +71,14 @@ The application will be available at the local URL displayed in your terminal.
 
 ## Project Status
 
-This project was developed as part of a university graduation project. The repository focuses on the web frontend, and the application currently uses mock data for development purposes.
+This project was developed as part of a university graduation project.
+
+This repository focuses on the React web frontend. The application currently uses mock data and simulated authentication for development and demonstration purposes. No real user accounts or production data are included.
+
+## Notes
+
+- The backend API and mobile application are separate components of the overall system and are not included in this repository.
+- The application is intended for development and demonstration purposes.
 
 ---
 
